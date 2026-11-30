@@ -13,7 +13,6 @@ class SellerOrderService {
   Stream<QuerySnapshot> streamMyOrders() {
     return _collection
         .where('sellerId', isEqualTo: _sellerId)
-        .orderBy('createdAt', descending: true)
         .snapshots();
   }
 

@@ -152,7 +152,15 @@ class _SellerOrdersScreenState extends State<SellerOrdersScreen> {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator(color: AppColors.primary));
         }
-        final docs = snapshot.data!.docs;
+        final docs = snapshot.data!.docs.toList()
+          ..sort((a, b) {
+            final at = (a.data() as Map<String, dynamic>)['createdAt'];
+            final bt = (b.data() as Map<String, dynamic>)['createdAt'];
+            if (at is Timestamp && bt is Timestamp) return bt.compareTo(at);
+            if (at is! Timestamp && bt is Timestamp) return -1;
+            if (at is Timestamp && bt is! Timestamp) return 1;
+            return 0;
+          });
         if (docs.isEmpty) return _message(Icons.receipt_long_outlined, 'ما وصلك أي طلب بعد');
 
         String statusOf(QueryDocumentSnapshot d) =>
